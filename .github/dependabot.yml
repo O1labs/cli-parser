@@ -10,6 +10,7 @@ updates:
   - package-ecosystem: "pip"
     directory: "/"
     registries: ["pub1"]
+    insecure-external-code-execution: allow
     schedule:
       interval: "daily"
   - package-ecosystem: "docker"
